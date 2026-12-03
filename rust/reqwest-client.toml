@@ -13,7 +13,7 @@ serde_json = "^1.0"
 serde_repr = "^0.1"
 serde_with = "^3.0"
 url = "^2.5"
-reqwest = { version = "^0.12", default-features = false, features = [
+reqwest = { version = "^0.12", optional = true, default-features = false, features = [
     "json",
     "multipart",
     "charset",
@@ -23,8 +23,11 @@ reqwest = { version = "^0.12", default-features = false, features = [
 
 [features]
 default = ["rustls-tls-native-roots"]
+# The HTTP client functions in `apis`, built on `reqwest`.
+# Without it, the crate only has the `models`, and does not depend on `reqwest`.
+apis = ["dep:reqwest"]
 # rustls with the `ring` crypto provider and the platform's root certificates.
-rustls-tls-native-roots = ["reqwest/rustls-tls-native-roots"]
+rustls-tls-native-roots = ["apis", "reqwest/rustls-tls-native-roots"]
 # rustls with the platform's root certificates, using the process-wide default
 # `rustls::crypto::CryptoProvider`, which the application must install.
-rustls-tls-native-roots-no-provider = ["reqwest/rustls-tls-native-roots-no-provider"]
+rustls-tls-native-roots-no-provider = ["apis", "reqwest/rustls-tls-native-roots-no-provider"]
