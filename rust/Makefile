@@ -25,6 +25,7 @@ gen-reqwest-client: clean-reqwest-client
 	  --type-mappings='Binary=Vec<u8>,binary=Vec<u8>,file=Vec<u8>' \
 	  --additional-properties=packageName=lance-namespace-reqwest-client,packageVersion=$(VERSION),asyncApi=true,library=reqwest
 	cp reqwest-client.toml lance-namespace-reqwest-client/Cargo.toml
+	cp reqwest-client-lib.rs lance-namespace-reqwest-client/src/lib.rs
 	rm -rf lance-namespace-reqwest-client/.openapi-generator-ignore
 	rm -rf lance-namespace-reqwest-client/.openapi-generator
 	rm -rf lance-namespace-reqwest-client/.gitignore
